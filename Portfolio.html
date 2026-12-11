@@ -78,7 +78,14 @@ h2.t{font:800 clamp(28px,4vw,40px)/1.1 var(--head);letter-spacing:-.03em;margin:
 .contact .sub{margin-inline:auto}
 .contact .cta{justify-content:center}
 footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-size:14px;text-align:center}
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+.js .job.rv::before{transform:scale(0);transition:transform .5s .25s cubic-bezier(.3,1.6,.5,1)}
+.js .job.rv.in::before{transform:scale(1)}
+#bar{position:absolute;left:0;bottom:-1px;height:3px;width:100%;background:linear-gradient(90deg,var(--accent),var(--warm));transform-origin:left;transform:scaleX(0)}
+@media(prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}.js .job.rv::before{transform:none;transition:none}}
 </style>
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 <header class="nav"><div class="wrap">
@@ -93,7 +100,7 @@ footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-s
 <p class="role">Data Analyst and AI Specialist, based in the UAE</p>
 <h1>Raw data in. Decisions leaders can act on out.</h1>
 <p class="lead">I have spent 3+ years building Power BI dashboards, writing SQL and automating work with AI models, for sales and HR teams and for international clients.</p>
-<div class="cta"><a class="btn" href="#projects">See my projects</a><a class="btn ghost" href="mailto:mohdhammad1525@gmail.com">Email me</a></div>
+<div class="cta"><a class="btn" href="#projects">See my projects</a><a class="btn ghost" href="mailto:mohdhammadsyed584@gmail.com">Email me</a></div>
 </div>
 <aside class="board" aria-label="Career snapshot">
 <h2>Career snapshot</h2><small>Figures from my work history</small>
@@ -156,9 +163,23 @@ footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-s
 <section id="contact" class="contact"><div class="wrap">
 <h2 class="t">Let’s work together</h2>
 <p class="sub">Have a dataset, a dashboard or a process to automate? Send me a message.</p>
-<div class="cta"><a class="btn" href="mailto:mohdhammadsyed584@gmail.com">mohdhammadsyed584@gmail.com</a><a class="btn ghost" href="tel:+971552255736">+971552255736</a><a class="btn ghost" href="https://www.linkedin.com/in/mohd-hammad-866990225" target="_blank" rel="noopener">LinkedIn</a></div>
+<div class="cta"><a class="btn" href="mailto:mohdhammadsyed584@gmail.com">mohdhammadsyed584@gmail.com</a><a class="btn ghost" href="tel:+971552255736">+971 55 225 5736</a><a class="btn ghost" href="https://www.linkedin.com/in/mohd-hammad-866990225" target="_blank" rel="noopener">LinkedIn</a></div>
 </div></section>
 </main>
 <footer><div class="wrap">© 2026 Mohd Hammad. Lucknow, India, and UAE.</div></footer>
+<script>
+(function(){
+var still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+var items=document.querySelectorAll('h2.t,.sub,.job,.card,.skills>div,.contact .cta');
+items.forEach(function(el,i){el.classList.add('rv');el.style.setProperty('--d',((i%4)*0.09)+'s')});
+if(!still&&'IntersectionObserver' in window){
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15,rootMargin:'0px 0px -6% 0px'});
+items.forEach(function(el){io.observe(el)});
+}else{items.forEach(function(el){el.classList.add('in')})}
+var nav=document.querySelector('header.nav'),bar=document.createElement('div');bar.id='bar';nav.appendChild(bar);
+if(!still){var tick=false;function upd(){var h=document.documentElement.scrollHeight-innerHeight;bar.style.transform='scaleX('+(h>0?Math.min(1,scrollY/h):0)+')';tick=false}
+addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});upd()}
+})();
+</script>
 </body>
 </html>
